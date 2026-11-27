@@ -1,0 +1,8 @@
+materials:
+  - name: Default
+
+contact_materials:
+  - materials: [Default, Default]
+    static_friction: 0.7
+    dynamic_friction: 0.5
+    restitution: 0.0

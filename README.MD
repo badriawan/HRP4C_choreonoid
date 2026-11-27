@@ -4,6 +4,8 @@ This project plays back a synchronized motion reference for the HRP-4C humanoid 
 
 ## 1. Project files
 
+The repository includes the source code, robot assets, and reference data. The commands below generate the `.cnoid` projects, exported motion sequences, controller library, and simulation results locally.
+
 | File or directory | Purpose |
 | --- | --- |
 | `run.sh` | Runs the exporter, controller build, simulations, and GUI inside Docker. |
@@ -28,9 +30,18 @@ Run the commands from the project directory. Docker runs Choreonoid in the IRSL 
 
 The native `gui` mode and the batch `replay`, `hold`, `track`, and `box` commands need a local X11 display and a readable Xauthority file. Browser mode starts a virtual display through Compose. Both GUI modes use NVIDIA GPU rendering by default and require the NVIDIA Container Toolkit for that configuration. Set `HRP4C_DOCKER_RUNTIME=runc` before either GUI command to use software rendering. AIST physics runs on the CPU.
 
-### Watch the reference motion
+### Prepare and watch the reference motion
 
-Open the supplied replay project on the desktop and click **Play** on the **TimeBar**.
+On a fresh clone, export the reference data and create the replay project.
+
+```bash
+bash run.sh export
+bash run.sh replay
+```
+
+`export` writes the motion and box files. `replay` creates `replay.cnoid`, checks the playback against the reference frame by frame, and writes `replay_report.json`.
+
+Open the generated project on the desktop and click **Play** on the **TimeBar**.
 
 ```bash
 bash run.sh gui replay.cnoid
@@ -44,21 +55,12 @@ bash run.sh browser replay.cnoid
 
 Run `bash run.sh browser-stop` when you finish using the virtual desktop.
 
-### Regenerate the inputs and build the controller
+### Build and run the dynamics scenarios
+
+After exporting the reference files, build the controller in Release mode. Run each stage to create its `.cnoid` project and generate results on disk.
 
 ```bash
-bash run.sh export
 bash run.sh build
-bash run.sh replay
-```
-
-`export` regenerates the motion and box files. `build` compiles the controller in Release mode. `replay` recreates `replay.cnoid`, checks the playback against the reference frame by frame, and writes `replay_report.json`. The controller build is needed for the dynamics scenarios.
-
-### Run the dynamics scenarios
-
-Run the stages individually to generate results on disk.
-
-```bash
 bash run.sh hold
 bash run.sh track
 bash run.sh box
