@@ -1,1 +1,0 @@
-# HRP4C_choreonoid
