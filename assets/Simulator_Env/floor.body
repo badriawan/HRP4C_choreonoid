@@ -1,0 +1,13 @@
+format: ChoreonoidBody
+format_version: 2.0
+angle_unit: degree
+name: Floor
+root_link: FLOOR
+links:
+  - name: FLOOR
+    joint_type: fixed
+    translation: [0, 0, -0.1]
+    elements:
+      - type: Shape
+        geometry: { type: Box, size: [6, 6, 0.2] }
+        appearance: { material: { diffuse_color: [0.64, 0.67, 0.7] } }
